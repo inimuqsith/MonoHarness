@@ -1,0 +1,25 @@
+[package]
+name = "body-guard"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "AI Guard: Arduino UNO door guard (PIR, servo, LED, buzzer, LCD) + Indonesian TTS as a Waist-2 body"
+
+[[bin]]
+name = "body-guard"
+path = "src/main.rs"
+
+[dependencies]
+monoagens-body-kit = { workspace = true }
+monoagens-body-sdk = { path = "../../sdk/rust" }
+reqwest = { version = "0.13", features = ["blocking", "json"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serialport = { version = "4", default-features = false }
+toml = "0.9"
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[lints]
+workspace = true
